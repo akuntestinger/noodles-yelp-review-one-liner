@@ -14,6 +14,16 @@ ENTRY = (
 )
 
 
+def check_entry(text: str) -> str:
+    # The gate accepts 1..199 characters on a single line; fail loudly
+    # here rather than silently handing the judge an invalid entry.
+    if not 1 <= len(text) <= 199:
+        raise ValueError(f"entry must be 1..199 characters, got {len(text)}")
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be exactly one line")
+    return text
+
+
 def main() -> None:
     # The grader reads /output/entry.txt; MAKEFUN_OUTPUT_DIR lets the
     # same program be smoke-tested locally without touching /output.
@@ -24,7 +34,7 @@ def main() -> None:
         os.chmod(output_dir, 0o755)
     path = os.path.join(output_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write(ENTRY)
+        f.write(check_entry(ENTRY))
     os.chmod(path, 0o644)
 
 
